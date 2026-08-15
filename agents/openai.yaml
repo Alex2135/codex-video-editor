@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Video Editor"
+  short_description: "Local, reproducible montage editing with FFmpeg"
+  default_prompt: "Use $codex-video-editor to turn my local raw footage and supplied audio into an approved, reproducible montage."

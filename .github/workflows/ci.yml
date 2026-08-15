@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: astral-sh/setup-uv@v6
+      - name: Install FFmpeg (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ffmpeg
+      - name: Install FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg --no-progress -y
+      - name: Install locked project
+        run: uv sync --locked --extra analysis --extra test --no-editable --python ${{ matrix.python-version }}
+      - name: Run tests
+        run: uv run --no-sync python -m pytest
+      - name: Validate skill
+        run: uv run --no-sync python tools/quick_validate.py .
+      - name: Validate agent metadata
+        run: uv run --no-sync python -c "import yaml; yaml.safe_load(open('agents/openai.yaml', encoding='utf-8'))"
+      - name: Build distributions
+        run: uv build

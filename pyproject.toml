@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codex-video-editor"
+version = "0.1.0"
+description = "Deterministic local tooling for a reproducible Codex montage-editing skill"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { file = "LICENSE" }
+authors = [{ name = "Alex2135" }]
+dependencies = []
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+
+[project.urls]
+Repository = "https://github.com/Alex2135/codex-video-editor"
+Issues = "https://github.com/Alex2135/codex-video-editor/issues"
+
+[project.optional-dependencies]
+analysis = [
+  "librosa==0.11.0",
+  "numpy==2.2.6",
+  "opencv-python-headless==4.11.0.86",
+  "pillow==11.3.0",
+  "scenedetect-headless==0.7.1",
+]
+asr = ["faster-whisper==1.2.1"]
+test = ["pytest==8.4.1", "pyyaml==6.0.2"]
+dev = [
+  "librosa==0.11.0",
+  "numpy==2.2.6",
+  "opencv-python-headless==4.11.0.86",
+  "pillow==11.3.0",
+  "pytest==8.4.1",
+  "pyyaml==6.0.2",
+  "scenedetect-headless==0.7.1",
+]
+
+[project.scripts]
+codex-video-doctor = "codex_video_editor.doctor:main"
+codex-video-project = "codex_video_editor.project:main"
+codex-video-analyze = "codex_video_editor.analyze:main"
+codex-video-storyboard = "codex_video_editor.storyboard:main"
+codex-video-render = "codex_video_editor.render:main"
+codex-video-qc = "codex_video_editor.qc:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codex_video_editor"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = [".", "src"]
